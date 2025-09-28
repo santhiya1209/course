@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Popup</title>
+    <style>
+        /* Popup and Overlay */
+.popup-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header and titles */
+.enroll-title {
+    text-align: center;
+    font-size: 2rem;
+    color: black;
+    background-color: #218838;
+    margin-bottom: 20px;
+}
+
+/* Main content layout using Flexbox */
+.popup-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+}
+
+/* Sections for left and right content */
+.left-section,
+.right-section {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.left-section h3,
+.right-section h3 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: black;
+    text-align: center;
+}
+
+/* Feature list styling */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.list-item {
+    font-size: 1rem;
+    color: black;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Buttons for plan selection */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.plan-btn {
+    padding: 12px 20px;
+    border: 2px solid #007bff;
+    background-color: transparent;
+    color: black;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.plan-btn:hover,
+.plan-btn.active {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Subcontainer for selected plan details */
+.sub-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+.sub-container h4 {
+    margin: 0;
+    color: #333;
+}
+
+.amount {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Horizontal button row at the bottom */
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#back-btn {
+    background-color: #e9ecef;
+    color: #6c757d;
+}
+
+#continue-btn {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+#back-btn:hover { background-color: #dae0e5; }
+#continue-btn:hover { background-color: #218838; }
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #666;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+/* Vertical separator (using a div for better control) */
+.separator {
+    width: 2px;
+    background-color: #e0e0e0;
+    margin: 20px 0;
+}
+
+/* Media query for larger screens */
+@media (min-width: 768px) {
+    .popup-main-content {
+        flex-direction: row; /* Side-by-side layout on larger screens */
+    }
+
+    .separator {
+        height: auto; /* Allow separator to stretch vertically */
+        width: 2px;
+        margin: 0 20px;
+    }
+    
+    .enroll-title {
+        margin-bottom: 30px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Trigger button for the popup -->
+    <button id="open-popup-btn">Open Enrollment</button>
+
+    <!-- Popup container -->
+    <div id="enroll-popup" class="popup-overlay">
+        <div class="popup-content">
+            <h2 class="enroll-title">Enroll in this 11-course Professional Certificate</h2>
+            
+            <div class="popup-main-content">
+                <!-- Left side: List of features -->
+                <div class="left-section">
+                    <h3>Introduction to data analytics is a 11-course professional Certificate.</h3>
+                    <h3>This Professional Certificate includes:</h3>
+                    <ul>
+                        <li><span class="list-item">Unlimited access to all 11 courses</span></li>
+                        <li><span class="list-item">Shareable certificates of completion from IBM</span></li>
+                        <li><span class="list-item">EMI payment options</span></li>
+                        <li><span class="list-item">14 day refund period</span></li>
+                    </ul>
+                </div>
+
+                <!-- Vertical separator -->
+                <div class="separator"></div>
+
+                <!-- Right side: Subscription buttons -->
+                <div class="right-section">
+                    <h3>How much time do you need to finish?</h3>
+                    <div class="button-group">
+                        <button class="plan-btn" data-months="1">1 Month</button>
+                        <button class="plan-btn" data-months="3">3 Months</button>
+                        <button class="plan-btn" data-months="6">6 Months</button>
+                    </div>
+                    
+                    <!-- Nested subcontainer -->
+                    <div class="sub-container">
+                        <div class="sub-left">
+                            <h4>Estimated study time<br>13 hours/week</h4>
+                        </div>
+                        <div class="sub-right">
+                            <span class="amount">$2,806/month <br> Total $8,418</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom button row -->
+            <div class="button-row">
+              <a href="explore.html"> <button id="back-btn" class="action-btn">Back</button></a> 
+              <a href="pay.html"><button id="continue-btn" class="action-btn">Continue</button></a> 
+            </div>
+            
+            <!-- Close button for the popup -->
+            <button class="close-btn">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const enrollPopup = document.getElementById('enroll-popup');
+    const openPopupBtn = document.getElementById('open-popup-btn');
+    const closePopupBtn = document.querySelector('.close-btn');
+    const planButtons = document.querySelectorAll('.plan-btn');
+    const amountSpan = document.querySelector('.amount');
+    
+    const pricing = {
+        '1': 2806,
+        '3': 2806,
+        '6': 8418
+    };
+
+    // Open the popup
+    openPopupBtn.addEventListener('click', () => {
+        enrollPopup.style.display = 'flex';
+    });
+
+    // Close the popup
+    closePopupBtn.addEventListener('click', () => {
+        enrollPopup.style.display = 'none';
+    });
+
+    // Close popup if user clicks outside
+    window.addEventListener('click', (event) => {
+        if (event.target === enrollPopup) {
+            enrollPopup.style.display = 'none';
+        }
+    });
+    
+    // Handle plan selection
+    planButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove 'active' class from all buttons
+            planButtons.forEach(btn => btn.classList.remove('active'));
+            // Add 'active' class to the clicked button
+            button.classList.add('active');
+            
+            const months = button.dataset.months;
+            const price = pricing[months];
+            amountSpan.textContent = `$${price.toFixed(2)}`;
+        });
+    });
+    
+    // Set a default selection on load
+    const defaultButton = document.querySelector('.plan-btn[data-months="1"]');
+    if (defaultButton) {
+        defaultButton.click();
+    }
+});
+    </script>
+</body>
+</html>

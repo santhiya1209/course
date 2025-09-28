@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{
+    font-family: 'Montserrat';
+ }   
+        /* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border: 2px solid black;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Left, Center, and Right sections */
+.navbar-left,
+.navbar-center,
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-center {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Logo */
+.logo img {
+    height: 100px;
+    width:100px;
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+    margin-left: 2rem;
+}
+
+.search-container input {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    padding-right: 2.5rem;
+    width: 250px;
+    transition: width 0.3s ease;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    pointer-events: none;
+}
+
+/* Main navigation links */
+.navbar-center ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-center ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-center ul li a:hover {
+    color: #007bff;
+}
+
+/* Mega Menu */
+.has-mega-menu {
+    position: relative;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 850px;
+    height:800px;
+    top: 100%;
+    margin:0 auto;
+    background-color: #fff;
+    border-top: 2px solid #007bff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.has-mega-menu:hover .mega-menu {
+    display: block;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+}
+
+.mega-row h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: black;
+}
+
+.mega-row ul {
+    list-style: none;
+    display: block;
+    gap: 0;
+}
+
+.mega-row ul li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: black;
+    font-size: 1rem;
+    font-weight: 100;
+}
+
+.mega-row ul li a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* Right-side buttons */
+.navbar-right .login-btn,
+.navbar-right .signup-btn {
+    padding: 0.7rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar-right .login-btn {
+    background-color: #167C41;
+    color: white;
+    margin-right: 0.5rem;
+}
+
+.navbar-right .login-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .signup-btn {
+     background-color: #167C41;
+    color: #fff;
+}
+
+.navbar-right .signup-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .fas {
+    margin-right: 0.5rem;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .navbar-center ul {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar-left .search-container {
+        display: none; /* Hide search bar on smaller screens */
+    }
+
+    .navbar-center {
+        display: none; /* Hide main menu by default */
+        width: 100%;
+        order: 1; /* Pushes it below the logo and buttons */
+    }
+
+    .navbar-center.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+
+    .navbar-center ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: left;
+    }
+
+    .navbar-center ul li {
+        width: 100%;
+    }
+
+    .navbar-right {
+        display: none; /* Hide buttons on mobile menu by default */
+    }
+
+    .navbar-right.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+        order: 2;
+    }
+
+    .navbar-right .login-btn,
+    .navbar-right .signup-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .has-mega-menu:hover .mega-menu,
+    .mega-menu {
+        position: static; /* Prevents overflow */
+        width: 100%;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .mega-menu-content {
+        grid-template-columns: 1fr; /* Stack menu items vertically */
+    }
+}
+/* The main container */
+.container {
+    display: flex;
+    align-items: center; /* Vertically center content */
+    background-color: #3498DB; /* Blue background color */
+    color: white;
+    padding: 2rem;
+    max-width: 1800px;
+    height: 400px;
+
+}
+
+/* Left side with text content */
+.left-side {
+    flex: 1; /* Takes up available space */
+    padding-right: 2rem;
+    text-align: left;
+}
+
+.left-side h1 {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.left-side p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: white;
+    font-weight: bold;
+}
+
+.start-button {
+    background-color: #167C41;
+    color:white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    width:50%;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Right side with the image */
+.right-side {
+    flex: 1; /* Takes up available space */
+    text-align: center;
+}
+
+.right-side img {
+    max-width: 100%;
+    height: 450px;
+    border-radius: 8px;
+    display: block; /* Removes extra space below the image */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack items vertically */
+        text-align: center; /* Center-align all text */
+    }
+
+    .left-side {
+        padding-right: 0;
+        padding-bottom: 2rem;
+    }
+}
+.container-1 {
+    display: flex;
+    flex-direction: column;
+    min-height: 50%;
+    padding: 20px;
+    gap: 40px;
+}
+
+/* Left side (Title and Paragraph) */
+.left-side-1{
+    padding: 20px;
+    flex-shrink: 0; /* Prevents shrinking on smaller screens */
+}
+
+.left-side h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.left-side p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+/* Right side (Card Scroller) */
+.right-side1 {
+    flex-grow: 1;
+    overflow: hidden; /* This is crucial to contain the scrolling cards */
+    position: relative;
+}
+
+.scrolling-container {
+    width: 50%;
+    position: relative;
+}
+
+.card-track {
+    display: flex;
+    gap: 20px;
+   
+    width: max-content; /* Make sure the container is wide enough for all cards */
+    animation: scroll-animation 30s linear infinite; /* Adjust duration to control speed */
+}
+
+.card-track:hover {
+    animation-play-state: paused; /* Pause animation on hover */
+}
+
+.card {
+     background-color: #3498DB;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 300px; /* Adjust card width as needed */
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+.card-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.rating-btn { background-color: #ffd700; }
+.scoring-btn { background-color: #007bff; color: white; }
+.hours-btn { background-color: #28a745; color: white; }
+
+/* Keyframe for the animation */
+@keyframes scroll-animation {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Move by half the track width for seamless loop */
+    }
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .container-1 {
+        flex-direction: row;
+        padding: 40px;
+    }
+
+    .left-side {
+        width: 40%;
+    }
+
+    .right-side {
+        width: 60%;
+    }
+}
+
+@media (max-width: 767px) {
+    .left-side {
+        text-align: center;
+    }
+}
+.container-3 {
+    max-width: 960px; /* Maximum width of the container */
+    padding: 20px;
+    background-color: #fff;
+    display: flex; /* Use flexbox for layout */
+    flex-direction: column; /* Stack items vertically by default */
+    align-items: flex-start; /* Align items to the start (left) */
+}
+
+.container-3 h1 {
+    font-size: 2em;
+    color: black;
+    margin-bottom: 10px;
+    text-align: left; /* Ensure title is left-aligned */
+}
+
+.container-3 p {
+    font-size: 1.4em;
+    line-height: 1.6;
+    color:black;
+    text-align: left; /* Ensure paragraph is left-aligned */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .container-3 {
+        padding: 15px;
+    }
+
+    .container-3 h1 {
+        font-size: 1.8em;
+    }
+
+    .container-3 p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-3 {
+        padding: 10px;
+    }
+
+    .container-3 h1 {
+        font-size: 1.5em;
+    }
+
+    .container-3 p {
+        font-size: 0.8em;
+    }
+}
+/* Main Container and Title */
+.container-4 {
+    width: 100%;
+    max-width: 1800px;
+    height:550px;
+    margin: 40px auto;
+    background-color: #007bff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* Card Container with Flexbox */
+.card-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+    justify-content: space-evenly; /* Distributes space evenly around cards */
+    gap: 20px; /* Creates equal spacing between cards */
+}
+
+/* Individual Product Card */
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%; /* Full width on smaller screens */
+    max-width: 350px; /* Maximum width for each card */
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card Image */
+.product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Product Info */
+.product-title {
+    font-size: 1.2em;
+    margin: 0 0 5px;
+    color: #333;
+}
+
+.product-subtitle {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.rating-stars {
+    color: #ffc107;
+    margin-right: 5px;
+}
+
+.rating-count {
+    font-size: 0.9em;
+    color: #555;
+}
+
+.product-price {
+    margin-bottom: 15px;
+}
+
+.discounted-price {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e53935;
+    margin-right: 10px;
+}
+
+.original-price {
+    font-size: 1em;
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* Best Seller Button */
+.best-seller-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    align-self: center; /* Centers the button horizontally in the flex column */
+    width: fit-content;
+}
+
+/* Responsive adjustments for medium screens */
+@media (min-width: 768px) {
+    .product-card {
+        width: calc(33.333% - 20px); /* 3 cards per row on medium screens */
+    }
+}
+.container-5 {
+    max-width: 1200px;
+    width: 90%;
+    background-color: #ffffff;
+    padding: 20px;
+    margin:0 auto;
+    box-sizing: border-box;
+}
+
+/* Centered Title */
+.centered-title {
+    text-align: center;
+    color: black;
+    margin-bottom: 20px;
+}
+
+/* Full-width Search Bar with Icon */
+.search-bar-container {
+    display: flex;
+    width: 100%;
+    height: 50px;
+    line-height: 2;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 40px 10px 15px;
+    border: 2px solid black;
+    border-radius: 20px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+}
+
+/* Responsive Horizontal Buttons with Equal Gap */
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap to the next line on small screens */
+    justify-content: space-around; /* Distributes items evenly with space around them */
+    gap: 10px; /* Provides a consistent gap between buttons */
+}
+
+.button-group button {
+    flex-grow: 1; /* Allows buttons to grow and fill available space */
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    height: 50px;
+    color: #fff;
+    white-space: nowrap; /* Prevents text from wrapping inside the button */
+    transition: background-color 0.3s;
+}
+
+.popular-btn { background-color: #007bff; }
+.ai-btn { background-color: #28a745; }
+.business-btn { background-color: #ffc107; color: #333; }
+.data-btn { background-color: #dc3545; }
+.health-btn { background-color: #6c757d; }
+
+.button-group button:hover {
+    opacity: 0.8;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+    .button-group {
+        flex-direction: column; /* Stacks buttons vertically on smaller screens */
+        gap: 8px;
+    }
+    .button-group button {
+        width: 100%; /* Ensures buttons take full width when stacked */
+    }
+}
+.container-7 {
+    /* The container itself will fill the full width of the viewport by default */
+    width: 100%;
+}
+
+.container-7 img {
+    /* Image scales to the full width of its parent (.container-7) */
+    width: 100%;
+    
+    /* Auto height maintains the image's aspect ratio */
+    height: auto;
+    
+    /* Removes any space below the image */
+    display: block;
+}
+/* Container for the entire section */
+.container-8 {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Centered Title */
+.centered-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Flexbox container for the cards */
+.plan-cards {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap to the next line on smaller screens */
+    justify-content: center; /* Centers the cards horizontally */
+    gap: 20px; /* Provides space between the cards */
+}
+
+/* Styling for each individual card */
+.plan-card {
+    flex: 1; /* Allows cards to grow and shrink to fill available space */
+    min-width: 280px; /* Prevents cards from getting too small */
+    background-color: #007bff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px); /* Lift card on hover */
+}
+
+/* Inner content of the card */
+.card-content {
+    padding: 30px;
+    text-align: left;
+    flex-grow: 1; /* Ensures content fills the card height */
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.card-subtitle {
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.card-paragraph {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.card-underline {
+    width: 100%;
+    margin: 20px auto;
+    border: 0;
+    border-top: 2px solid white;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .plan-card {
+        min-width: 100%; /* Stacks cards vertically on smaller screens */
+    }
+}
+/* Footer Styling */
+footer {
+    background-color: #167C41 ;
+    color: #ecf0f1;
+    padding: 3rem 1rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap to the next line on smaller screens */
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto; /* Center the footer content */
+}
+
+.footer-column {
+    flex: 1; /* Distributes available space equally among columns */
+    padding: 1rem;
+    min-width: 200px; /* Prevents columns from getting too narrow */
+    margin: 1rem 0; /* Adds some vertical space between columns on small screens */
+}
+
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding:20px;
+    color: white; /* Adds a highlight color for the headings */
+}
+
+.footer-column ul {
+    list-style: none;
+     text-align: left;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+     text-align: left;
+
+}
+
+.footer-column ul li a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1.4;
+    text-align: center;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #3498db;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #34495e;
+    margin-top: 2rem;
+}
+.subjects-column ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        padding: 0 1.5rem;
+    }
+    
+    .footer-column {
+        border-bottom: 1px solid #34495e; /* Separates columns visually */
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-column:last-of-type {
+        border-bottom: none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-center" id="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="has-mega-menu">
+                    <a href="explore.html">Courses <i class="fas fa-caret-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <!-- 5 Rows of list items -->
+                            <div class="mega-row">
+                                <h3>Explore Roles</h3>
+                                <ul>
+                                    <li><a href="#">Data Analyst</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                    <li><a href="#">Cyber Security Analyst</a></li>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Business Intelligence Analyst</a></li>
+                                    <li><a href="#">Digital MArketing Specialist</a></li>
+                                    <li><a href="#">UI/UX Designer</a></li>
+                                    <li><a href="#">Machine Learning Engineer</a></li>
+                                    <li><a href="#">Social Media Specialist</a></li>
+                                    <li><a href="#">Computer Support Specialist</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Categories</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Life Sciences</a></li>
+                                    <li><a href="#">Physical Science and</a></li>
+                                    <li><a href="#">Engineering</a></li>
+                                    <li><a href="#">Personal Development</a></li>
+                                    <li><a href="#">Social Sciencies</a></li>
+                                    <li><a href="#">Languages Learning </a></li>
+                                    <li><a href="#">Arts And Humanities</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Earn a professional certificate</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+
+                                    <h3>In-Demand careers</h3>
+                                <ul>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Full Stack Web Developer</a></li>
+                                    <li><a href="#">Cloud Engineer</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                     <li><a href="#">Game Developer</a></li>
+                                    <li><a href="#">See all career Accelerators</a></li>
+                                </ul>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Trending Skills</h3>
+                                <ul>
+                                    <li><a href="#">Python</a></li>
+                                    <li><a href="#">Artificial Intelligence</a></li>
+                                    <li><a href="#">Excel</a></li>
+                                    <li><a href="#">Machine Learning</a></li>
+                                    <li><a href="#">SQL</a></li>
+                                    <li><a href="#">Project Management</a></li>
+                                    <li><a href="#">Power BI</a></li>
+                                    <li><a href="#">Marketing</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Subjects</h3>
+                                <ul>
+                                    <li><a href="#">Cloud Computing</a></li>
+                                    <li><a href="#">Code Foundations</a></li>
+                                    <li><a href="#">cybersecurity</a></li>
+                                    <li><a href="#">Data Visualization</a></li>
+                                    <li><a href="#">Developer Tools</a></li>
+                                    <li><a href="#">DevOps</a></li>
+                                    <li><a href="#">Game Development</a></li>
+                                    <li><a href="#">Math</a></li>
+                                    <li><a href="#">Mobile development</a></li>
+                                    <li><a href="#">Web design</a></li>
+                                    <li><a href="#">web development</a></li>
+                                    
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="live.html">Live Learning</a></li>
+                <li><a href="plan.html">Plans & Pricing</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-right">
+          <a href="login.html"> <button class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button></a>  
+           <a href="sign.html"> <button class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button></a>
+        </div>
+
+        <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="left-side">
+            <h1>Achieve Your career goals with Webwave</h1>
+            <p>Subscribe to build job-ready skills from world-class institutions.<br> $4,975/month, cancel anytime</p>
+            <button class="start-button">Start 7 day free trail</button>
+        </div>
+        <div class="right-side">
+            <img src="images/h1.png" alt="Placeholder Image">
+        </div>
+    </div>
+       <div class="container-3">
+        <h1>Ready to reimagine your career</h1>
+        <p>Get the skills and real-world experience employers want with Career Accelerators</p>
+    </div>
+
+    <div class="container-1">
+    
+
+    <div class="right-side1">
+        <div class="scrolling-container">
+            <!-- Duplicate the cards for a seamless infinite loop effect -->
+            <div class="card-track">
+                <!-- Card 1 -->
+                <div class="card">
+                    <img src="images/hh1.png" alt="Card Image 1">
+                    <div class="card-content">
+                        <h3>Full Stack Developer</h3>
+                        <div class="card-actions">
+                            <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card">
+                    <img src="images/hh2.jpg" alt="Card Image 2">
+                    <div class="card-content">
+                        <h3>Card Tit</h3>
+                        <div class="card-actions">
+                           <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card">
+                    <img src="images/hh3.jpg" alt="Card Image 3">
+                    <div class="card-content">
+                        <h3>Card Title 3</h3>
+                        <div class="card-actions">
+                            <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card">
+                    <img src="images/hh4.jpg" alt="Card Image 4">
+                    <div class="card-content">
+                        <h3>Card Title 4</h3>
+                        <div class="card-actions">
+                          <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Replicate the cards to create the illusion of an infinite loop -->
+                 <div class="card">
+                    <img src="images/hh1.png" alt="Card Image 1">
+                    <div class="card-content">
+                        <h3>Full Stack Developer</h3>
+                        <div class="card-actions">
+                            <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card">
+                    <img src="images/hh2.jpg" alt="Card Image 2">
+                    <div class="card-content">
+                        <h3>Digital Marketer</h3>
+                        <div class="card-actions">
+                           <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card">
+                    <img src="images/hh3.jpg" alt="Card Image 3">
+                    <div class="card-content">
+                        <h3>Chat GPT</h3>
+                        <div class="card-actions">
+                            <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card">
+                    <img src="images/hh4.jpg" alt="Card Image 4">
+                    <div class="card-content">
+                        <h3>Data Scientist</h3>
+                        <div class="card-actions">
+                          <button class="rating-btn">⭐ 4.7</button>
+                            <button class="scoring-btn">📊 468k rating</button>
+                            <button class="hours-btn">⏱ 30.5 total Hours</button>
+                        </div>
+                    </div>
+                </div>
+    </div>
+</div>
+
+<section class="container-4">
+    <h2 class="section-title">Learners are viewing</h2>
+    <div class="card-container">
+        <!-- Card 1 -->
+        <div class="product-card">
+            <img src="images/Features_Of_Python_1_f4ccd6d9f7.jpg" alt="Product Image" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">100 days of code: The complete python bro bootcamp</h3>
+                <p class="product-subtitle">Dr. anjel, Developer and lead instructor</p>
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★☆</span>
+                    <span class="rating-count">4.7 (378,181)</span>
+                </div>
+                <div class="product-price">
+                    <span class="discounted-price">$539</span>
+                    <span class="original-price">$3,219</span>
+                </div>
+                <button class="best-seller-button">Best Seller</button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card">
+            <img src="images/full-stack1200.png" alt="Product Image" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">Complete Full Stack Web Development bootcamp</h3>
+                <p class="product-subtitle">Dr. anjel, Developer and lead instructor</p>
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★☆</span>
+                    <span class="rating-count">4.7 (378,181)</span>
+                </div>
+                <div class="product-price">
+                    <span class="discounted-price">$539</span>
+                    <span class="original-price">$3,219</span>
+                </div>
+                <button class="best-seller-button">Best Seller</button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card">
+            <img src="images/istockphoto-1867035079-612x612.jpg" alt="Product Image" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">60 days data analytics- Full courses bootcamp</h3>
+                <p class="product-subtitle">Dr. anjel, Developer and lead instructor</p>
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★☆</span>
+                    <span class="rating-count">4.7 (378,181)</span>
+                </div>
+                <div class="product-price">
+                    <span class="discounted-price">$539</span>
+                    <span class="original-price">$3,219</span>
+                </div>
+                <button class="best-seller-button">Best Seller</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <div class="container-5">
+        <h1 class="centered-title">Search 10,000+ learning programs </h1>
+
+        <div class="search-bar-container">
+            <input type="text" class="search-input" placeholder="e.g machine learning...">
+            <button class="search-icon">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="button-group">
+            <button class="popular-btn">Popular</button>
+            <button class="ai-btn">Artificial Intelligence</button>
+            <button class="business-btn">Business</button>
+            <button class="data-btn">Data Science</button>
+            <button class="health-btn">Health</button>
+        </div>
+    </div>
+   <br><br>
+    <div class="container-7">
+        <img src="images/hhhh1.png" alt="A descriptive alt text for your image">
+    </div>
+
+    
+    <div class="container-8">
+        <h1 class="centered-title">Plans for you or your team</h1>
+        <div class="plan-cards">
+
+            <div class="plan-card">
+                <div class="card-content">
+                    <h2 class="card-title">Single learning program <br> Learn a single topic or skill and <br> earn a credential</h2>
+                    <h3 class="card-subtitle">$4,299 - $6,399/month</h3>
+                    <p class="card-paragraph">Visit an individual course or <br> Specialization page to purchase.</p>
+                    <hr class="card-underline">
+                    <p class="card-paragraph">Access all courses within the learning program</p>
+                    <hr class="card-underline">
+                     <p class="card-paragraph">Earn a certificate upon completion after your trial ends</p>
+                      <hr class="card-underline">
+                    </div>
+            </div>
+
+            <div class="plan-card">
+                <div class="card-content">
+                    <h2 class="card-title">Coursera Plus Monthly <br> Complete multiple courses <br> and earn credentials in the short term</h2>
+                    <h3 class="card-subtitle">$6,259 / month</h3>
+                      <h3 class="card-subtitle">cancel anytime</h3>
+                    <p class="card-paragraph">Access 10,000+ courses and Specializations from 170+ leading companies and universities</p>
+                    <hr class="card-underline">
+                    <p class="card-paragraph">Learn job-relevant skills and tools with 1,000+ applied projects and hands-on labs from industry experts </p>
+                     <hr class="card-underline">
+                    <p class="card-paragraph">Choose from more than 15 Professional Certificate programs from industry leaders like Google, Facebook, and more </p>
+                </div>
+            </div>
+
+            <div class="plan-card">
+                <div class="card-content">
+                    <h2 class="card-title">Coursera Plus Annual <br> Combine flexibility and savings <br> with long term learning goals</h2>
+                    <h3 class="card-subtitle">$36,599 / year</h3>
+                    <h3 class="card-subtitle"> 14-day money-back guarantee</h3>
+                    <p class="card-paragraph">save when you pay up front for the year</p>
+                    <hr class="card-underline">
+                    <p class="card-paragraph">Enjoy maximum flexibility to achieve work/life balance and learn at your own pace.</p>
+                     <hr class="card-underline">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container-7">
+        <img src="images/hr1.png" alt="A descriptive alt text for your image">
+    </div>
+
+     <footer>
+        <div class="footer-container">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: In-Demand Careers -->
+            <div class="footer-column">
+                <h4>In-Demand Careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Subjects -->
+            <div class="footer-column subjects-column">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud Computing</a></li>
+                    <li><a href="#">Code Foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data Visualization </a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Machine learning</a></li>
+                    <li><a href="#">Math </a></li>
+                    <li><a href="#">Mobile development</a></li>
+                    <li><a href="#">Web design</a></li>
+                    <li><a href="#">Web development</a></li>
+        
+                </ul>
+            </div>
+
+            <!-- Column 4: Discover Webwave -->
+            <div class="footer-column">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Legal & Accessibility -->
+            <div class="footer-column">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement </a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById("navbar-links");
+            links.classList.toggle("active");
+        }
+    </script>
+
+
+    <script src="js/script.js"></script>
+    </body>
+    </html>
+

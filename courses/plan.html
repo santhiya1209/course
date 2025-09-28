@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+     <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{
+    font-family: 'Montserrat';
+ }   
+        /* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border: 2px solid black;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Left, Center, and Right sections */
+.navbar-left,
+.navbar-center,
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-center {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Logo */
+.logo img {
+    height: 100px;
+    width:100px;
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+    margin-left: 2rem;
+}
+
+.search-container input {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    padding-right: 2.5rem;
+    width: 250px;
+    transition: width 0.3s ease;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    pointer-events: none;
+}
+
+/* Main navigation links */
+.navbar-center ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-center ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-center ul li a:hover {
+    color: #007bff;
+}
+
+/* Mega Menu */
+.has-mega-menu {
+    position: relative;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 850px;
+    height:800px;
+    top: 100%;
+    margin:0 auto;
+    background-color: #fff;
+    border-top: 2px solid #007bff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.has-mega-menu:hover .mega-menu {
+    display: block;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+}
+
+.mega-row h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: black;
+}
+
+.mega-row ul {
+    list-style: none;
+    display: block;
+    gap: 0;
+}
+
+.mega-row ul li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: black;
+    font-size: 1rem;
+    font-weight: 100;
+}
+
+.mega-row ul li a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* Right-side buttons */
+.navbar-right .login-btn,
+.navbar-right .signup-btn {
+    padding: 0.7rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar-right .login-btn {
+    background-color: #167C41;
+    color: white;
+    margin-right: 0.5rem;
+}
+
+.navbar-right .login-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .signup-btn {
+     background-color: #167C41;
+    color: #fff;
+}
+
+.navbar-right .signup-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .fas {
+    margin-right: 0.5rem;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .navbar-center ul {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar-left .search-container {
+        display: none; /* Hide search bar on smaller screens */
+    }
+
+    .navbar-center {
+        display: none; /* Hide main menu by default */
+        width: 100%;
+        order: 1; /* Pushes it below the logo and buttons */
+    }
+
+    .navbar-center.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+
+    .navbar-center ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: left;
+    }
+
+    .navbar-center ul li {
+        width: 100%;
+    }
+
+    .navbar-right {
+        display: none; /* Hide buttons on mobile menu by default */
+    }
+
+    .navbar-right.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+        order: 2;
+    }
+
+    .navbar-right .login-btn,
+    .navbar-right .signup-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .has-mega-menu:hover .mega-menu,
+    .mega-menu {
+        position: static; /* Prevents overflow */
+        width: 100%;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .mega-menu-content {
+        grid-template-columns: 1fr; /* Stack menu items vertically */
+    }
+}
+.container {
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Maximum width for larger screens */
+    background-color: #ffffff;
+    padding: 20px;
+    margin:0 auto;
+    text-align: center; /* Center text content within the container */
+}
+
+h1 {
+    color: black;
+    font-size: 2em; /* Default font size */
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+p {
+    color: black;
+    font-size: 1.1em; /* Default font size */
+    line-height: 1.6;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        width: 95%; /* Adjust width for medium screens */
+        padding: 15px;
+    }
+    h1 {
+        font-size: 2em; /* Adjust title font size */
+    }
+    p {
+        font-size: 1em; /* Adjust paragraph font size */
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 100%; /* Full width on small screens */
+        padding: 10px;
+        border-radius: 0; /* No border-radius on very small screens */
+    }
+    h1 {
+        font-size: 1.5em; /* Further adjust title font size */
+    }
+    p {
+        font-size: 0.9em; /* Further adjust paragraph font size */
+    }
+}
+/* Container for all cards */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin:0 auto;
+    justify-content: center;
+    max-width: 1800px;
+    height: 500px;
+}
+
+/* Individual card styling */
+.card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    height:600px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card header with blue background */
+.card-header {
+    background-color: #0064A7; /* Blue background */
+    color: white;
+    padding: 20px;
+    margin: -20px -20px 20px -20px; /* Extends to edges */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.card-header .profile-icon {
+    font-size: 1.6rem;
+    margin-right: 15px;
+}
+.header h5{
+    font-size: 1.2rem;
+}
+
+.card-header .header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header .card-title {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.card-header .card-subtitle {
+    margin: 0;
+    font-size: 1.2em;
+    color: white;
+    font-weight: 600;
+}
+
+/* List with checkmark icons */
+.card-body .icon-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card-body .icon-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-body .icon-list li i {
+    color: #167C41;
+    margin-right: 10px;
+}
+
+/* Centered button */
+.button-container {
+    text-align: center;
+    margin-top: auto; /* Pushes the button to the bottom */
+    padding-top: 20px;
+}
+
+.subscription-btn {
+    background-color: #167C41;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    font-size: 1.4em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.subscription-btn:hover {
+    background-color: #357abd;
+}
+
+/* Responsive behavior for smaller screens */
+@media (max-width: 1024px) {
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+.container-2 {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #167C41;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.centered-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px; /* Creates equal spacing between images */
+}
+
+.image-item {
+    flex: 1 1 200px; /* Allows images to grow and shrink, with a minimum width of 200px */
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 6px;
+    
+}
+
+.image-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: rgb(237, 229, 229);
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Optional: Add hover effect */
+.image-item img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .image-gallery {
+        justify-content: center;
+    }
+    .image-item {
+        flex: 1 1 calc(50% - 20px); /* 2 images per row on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .image-item {
+        flex: 1 1 100%; /* 1 image per row on mobile devices */
+    }
+}
+/* Style the container */
+.container-3 {
+    width: 100%; /* Ensures the container takes up the full width of the screen */
+    overflow: hidden; /* Hides any part of the image that might extend beyond the container */
+}
+
+/* Make the image responsive */
+.container-3 img {
+    width: 100%; /* Image will always match the width of its parent container */
+    height: auto; /* Scales the height proportionally to maintain aspect ratio */
+    display: block; /* Removes any extra space beneath the image */
+}
+.faq-container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: #fff;
+    padding: 30px;
+    margin:0 auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.faq-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: black;
+}
+
+.faq-item {
+    margin-bottom: 20px; /* Equal gap between questions */
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.faq-item:last-child {
+    border-bottom: none; /* No border for the last item */
+    margin-bottom: 0;
+}
+
+.faq-question {
+    cursor: pointer;
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.faq-question.active::after {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    display: none; /* Hidden by default */
+    padding-top: 5px;
+    color: black;
+    line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .faq-container {
+        padding: 20px;
+    }
+
+    .faq-title {
+        font-size: 1.8em;
+    }
+
+    .faq-question {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq-container {
+        padding: 15px;
+    }
+
+    .faq-title {
+        font-size: 1.5em;
+    }
+}
+/* Footer Styling */
+footer {
+    background-color: #167C41 ;
+    color: #ecf0f1;
+    padding: 3rem 1rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap to the next line on smaller screens */
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto; /* Center the footer content */
+}
+
+.footer-column {
+    flex: 1; /* Distributes available space equally among columns */
+    padding: 1rem;
+    min-width: 200px; /* Prevents columns from getting too narrow */
+    margin: 1rem 0; /* Adds some vertical space between columns on small screens */
+}
+
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding:20px;
+    color: white; /* Adds a highlight color for the headings */
+}
+
+.footer-column ul {
+    list-style: none;
+     text-align: left;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+     text-align: left;
+
+}
+
+.footer-column ul li a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1.4;
+    text-align: center;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #3498db;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #34495e;
+    margin-top: 2rem;
+}
+.subjects-column ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        padding: 0 1.5rem;
+    }
+    
+    .footer-column {
+        border-bottom: 1px solid #34495e; /* Separates columns visually */
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-column:last-of-type {
+        border-bottom: none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-center" id="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="has-mega-menu">
+                    <a href="explore.html">Courses <i class="fas fa-caret-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <!-- 5 Rows of list items -->
+                            <div class="mega-row">
+                                <h3>Explore Roles</h3>
+                                <ul>
+                                    <li><a href="#">Data Analyst</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                    <li><a href="#">Cyber Security Analyst</a></li>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Business Intelligence Analyst</a></li>
+                                    <li><a href="#">Digital MArketing Specialist</a></li>
+                                    <li><a href="#">UI/UX Designer</a></li>
+                                    <li><a href="#">Machine Learning Engineer</a></li>
+                                    <li><a href="#">Social Media Specialist</a></li>
+                                    <li><a href="#">Computer Support Specialist</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Categories</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Life Sciences</a></li>
+                                    <li><a href="#">Physical Science and</a></li>
+                                    <li><a href="#">Engineering</a></li>
+                                    <li><a href="#">Personal Development</a></li>
+                                    <li><a href="#">Social Sciencies</a></li>
+                                    <li><a href="#">Languages Learning </a></li>
+                                    <li><a href="#">Arts And Humanities</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Earn a professional certificate</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+
+                                    <h3>In-Demand careers</h3>
+                                <ul>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Full Stack Web Developer</a></li>
+                                    <li><a href="#">Cloud Engineer</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                     <li><a href="#">Game Developer</a></li>
+                                    <li><a href="#">See all career Accelerators</a></li>
+                                </ul>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Trending Skills</h3>
+                                <ul>
+                                    <li><a href="#">Python</a></li>
+                                    <li><a href="#">Artificial Intelligence</a></li>
+                                    <li><a href="#">Excel</a></li>
+                                    <li><a href="#">Machine Learning</a></li>
+                                    <li><a href="#">SQL</a></li>
+                                    <li><a href="#">Project Management</a></li>
+                                    <li><a href="#">Power BI</a></li>
+                                    <li><a href="#">Marketing</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Subjects</h3>
+                                <ul>
+                                    <li><a href="#">Cloud Computing</a></li>
+                                    <li><a href="#">Code Foundations</a></li>
+                                    <li><a href="#">cybersecurity</a></li>
+                                    <li><a href="#">Data Visualization</a></li>
+                                    <li><a href="#">Developer Tools</a></li>
+                                    <li><a href="#">DevOps</a></li>
+                                    <li><a href="#">Game Development</a></li>
+                                    <li><a href="#">Math</a></li>
+                                    <li><a href="#">Mobile development</a></li>
+                                    <li><a href="#">Web design</a></li>
+                                    <li><a href="#">web development</a></li>
+                                    
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="live.html">Live Learning</a></li>
+                <li><a href="plan.html">Plans & Pricing</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-right">
+            <a href="login.html"> <button class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button></a>  
+           <a href="sign.html"> <button class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button></a>
+        </div>
+
+        <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+     <div class="container">
+        <h1>Choose a plan for success</h1>
+        <p>Don't want to buy courses one by one? Pick a plan to help you,Your team, or Your organization achieve outcomes faster.</p>
+    </div>
+    <br>
+      <div class="card-container">
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-circle profile-icon"></i>
+                <div class="header-text">
+                    <h3 class="card-title">Personal Plan for you</h3>
+                    <p class="card-subtitle"> Individuals</p>
+                </div>
+            </div>
+            <div class="header">
+                <h5>Starting at $500 per month</h5>
+                <h5>Billed monthly or annually.Cancel anytime</h5>
+               <div class="button-container">
+                    <button class="subscription-btn">Start Subscription</button>
+                </div>
+                <br><br>
+            </div>
+             
+            <div class="card-body">
+                <ul class="icon-list">
+                    <li><i class="fas fa-check-circle"></i> Access to 26,000+ top courses</li>
+                    <li><i class="fas fa-check-circle"></i> Certification prep</li>
+                    <li><i class="fas fa-check-circle"></i> Goal-focused recommendations</li>
+                    <li><i class="fas fa-check-circle"></i> AI-powered coding exercises</li>
+                </ul>
+              
+            </div>
+        </div>
+        <!-- Card 2 -->
+       <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-circle profile-icon"></i>
+                <div class="header-text">
+                    <h3 class="card-title">Team Plan For your team for you</h3>
+                    <p class="card-subtitle"> 2 to 20 People</p>
+                </div>
+            </div>
+            <div class="header">
+                <h5>$2000 a month per user</h5>
+                <h5>Billed annually.Cancel anytime</h5>
+                 <div class="button-container">
+                    <button class="subscription-btn">Start Subscription</button>
+                </div>
+                <br><br>
+            </div>
+             
+            <div class="card-body">
+                <ul class="icon-list">
+                    <li><i class="fas fa-check-circle"></i> Access to 13,000+ top courses</li>
+                    <li><i class="fas fa-check-circle"></i> Certification prep</li>
+                    <li><i class="fas fa-check-circle"></i> Goal-focused recommendations</li>
+                    <li><i class="fas fa-check-circle"></i> AI-powered coding exercises</li>
+                    <li><i class="fas fa-check-circle"></i> Analytics and adoption reports</li>
+                </ul>
+              
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-circle profile-icon"></i>
+                <div class="header-text">
+                    <h3 class="card-title">Enterprise Plan for your whole organization</h3>
+                    <p class="card-subtitle"> More than 20 people</p>
+                </div>
+            </div>
+            <div class="header">
+                <h5>Contact sales for pricing.</h5>
+                 <div class="button-container">
+                    <button class="subscription-btn">Start Subscription</button>
+                </div>
+                <br><br>
+            </div>
+             
+            <div class="card-body">
+                <ul class="icon-list">
+                    <li><i class="fas fa-check-circle"></i> Access to 26,000+ top courses</li>
+                    <li><i class="fas fa-check-circle"></i> Certification prep</li>
+                    <li><i class="fas fa-check-circle"></i> Goal-focused recommendations</li>
+                    <li><i class="fas fa-check-circle"></i> AI-powered coding exercises</li>
+                    <li><i class="fas fa-check-circle"></i>Advanced analytics and insights</li>
+                    <li><i class="fas fa-check-circle"></i> Dedicated customer success team</li>
+                    <li><i class="fas fa-check-circle"></i>International course collection featuring 15 languages</li>
+                    <li><i class="fas fa-check-circle"></i>Customizable content</li>
+                     <li><i class="fas fa-check-circle"></i>HAnds-on tech training with add-on</li>
+                </ul>
+              
+            </div>
+        </div>
+    </div>
+    <br><br><br><br><br>
+    <br><br><br><br><br>
+    <div class="container-2">
+        <h2 class="centered-title">Trusted by over 16,000 companines and millions of learners around the world</h2>
+       <div class="container-3">
+        <img src="images/ii1.png" alt="Description of your image">
+    </div>
+    </div>
+    <br><br>
+     <div class="container-3">
+        <img src="images/ii2.png" alt="Description of your image">
+    </div>
+     <div class="faq-container">
+        <h1 class="faq-title">Frequently Asked Questions</h1>
+
+        <div class="faq-item">
+            <h2 class="faq-question">How are courses selected for the plans?</h2>
+            <div class="faq-answer">
+                <p>Each courses included in our plans is curated from the 250,000+ courses in our overall catalog. Our content experts use insights from 80 
+                   million Udemy learners to identify top-rated , relevant courses on the most sought-after professionals topics as well as a selection of personal development topics.  
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h2 class="faq-question">How is personal plan is different from buying a course?</h2>
+            <div class="faq-answer">
+                <p>With Personal Plan, your learning opportunities are endless. You'll gain monthly access to our top-rated courses, coding exercises, and
+                practice tests in a variety of professional and personal development categories. You can learn one skill or multiple skills at once.
+                Alternatively, If you buy courses one at a time, you'll get lifetime access to those courses only.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h2 class="faq-question">What languages does enterprises plan have content for?</h2>
+            <div class="faq-answer">
+                <p>Enterprise Plan includes our international collection of original-languages content in 16 languages including English, Spanish,
+                  Portuguese, French, Italian, German, Indoesian, Japanaese, Korean, Polish, Russian, Turkish, Arabian, Hindi, Vietnamese, and simplified and traditional Chinese. 
+                </p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: In-Demand Careers -->
+            <div class="footer-column">
+                <h4>In-Demand Careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Subjects -->
+            <div class="footer-column subjects-column">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud Computing</a></li>
+                    <li><a href="#">Code Foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data Visualization </a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Machine learning</a></li>
+                    <li><a href="#">Math </a></li>
+                    <li><a href="#">Mobile development</a></li>
+                    <li><a href="#">Web design</a></li>
+                    <li><a href="#">Web development</a></li>
+        
+                </ul>
+            </div>
+
+            <!-- Column 4: Discover Webwave -->
+            <div class="footer-column">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Legal & Accessibility -->
+            <div class="footer-column">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement </a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById("navbar-links");
+            links.classList.toggle("active");
+        }
+    </script>
+
+
+    <script src="js/script.js"></script>
+    </body>
+    </html>

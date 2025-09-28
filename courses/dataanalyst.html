@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+     <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{
+    font-family: 'Montserrat';
+ }   
+        /* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border: 2px solid black;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Left, Center, and Right sections */
+.navbar-left,
+.navbar-center,
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-center {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Logo */
+.logo img {
+    height: 100px;
+    width:100px;
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+    margin-left: 2rem;
+}
+
+.search-container input {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    padding-right: 2.5rem;
+    width: 250px;
+    transition: width 0.3s ease;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    pointer-events: none;
+}
+
+/* Main navigation links */
+.navbar-center ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-center ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-center ul li a:hover {
+    color: #007bff;
+}
+
+/* Mega Menu */
+.has-mega-menu {
+    position: relative;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 850px;
+    height:800px;
+    top: 100%;
+    margin:0 auto;
+    background-color: #fff;
+    border-top: 2px solid #007bff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.has-mega-menu:hover .mega-menu {
+    display: block;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+}
+
+.mega-row h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: black;
+}
+
+.mega-row ul {
+    list-style: none;
+    display: block;
+    gap: 0;
+}
+
+.mega-row ul li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: black;
+    font-size: 1rem;
+    font-weight: 100;
+}
+
+.mega-row ul li a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* Right-side buttons */
+.navbar-right .login-btn,
+.navbar-right .signup-btn {
+    padding: 0.7rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar-right .login-btn {
+    background-color: #167C41;
+    color: white;
+    margin-right: 0.5rem;
+}
+
+.navbar-right .login-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .signup-btn {
+     background-color: #167C41;
+    color: #fff;
+}
+
+.navbar-right .signup-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .fas {
+    margin-right: 0.5rem;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .navbar-center ul {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar-left .search-container {
+        display: none; /* Hide search bar on smaller screens */
+    }
+
+    .navbar-center {
+        display: none; /* Hide main menu by default */
+        width: 100%;
+        order: 1; /* Pushes it below the logo and buttons */
+    }
+
+    .navbar-center.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+
+    .navbar-center ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: left;
+    }
+
+    .navbar-center ul li {
+        width: 100%;
+    }
+
+    .navbar-right {
+        display: none; /* Hide buttons on mobile menu by default */
+    }
+
+    .navbar-right.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+        order: 2;
+    }
+
+    .navbar-right .login-btn,
+    .navbar-right .signup-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .has-mega-menu:hover .mega-menu,
+    .mega-menu {
+        position: static; /* Prevents overflow */
+        width: 100%;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .mega-menu-content {
+        grid-template-columns: 1fr; /* Stack menu items vertically */
+    }
+}
+/* Flexbox container for the main layout */
+.container-1 {
+    display: flex;
+    flex-direction: row; /* Default: content and image side-by-side */
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden; /* This is crucial for the clip-path to work properly */
+    max-width: 1400px;
+    height: 500px;
+    margin: 20px auto;
+}
+
+/* Left-side content with ribbon shape */
+.content-ribbon {
+    flex: 1;
+    position: relative;
+    padding: 40px;
+    background-color: #0064A7; /* Ribbon color */
+    color: white;
+    
+    /* Using clip-path to create the ribbon effect */
+    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+}
+
+.ribbon-text {
+    padding-right: 50px; 
+    line-height: 2;
+    text-align: center;
+    font-weight: 700;
+}
+
+.ribbon-text h2 {
+    margin-top: 0;
+}
+
+/* Right-side image */
+.image-box {
+    flex: 1;
+    display: flex; /* Ensures image is centered if needed */
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    display: block; /* Removes extra space below the image */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .container-1 {
+        flex-direction: column; /* Stack content and image vertically */
+    }
+
+    .content-ribbon {
+        /* Adjust clip-path for vertical layout */
+        clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
+        padding: 30px;
+    }
+    
+    .ribbon-text {
+        padding-right: 0; /* Remove right padding on small screens */
+        padding-bottom: 50px; /* Add bottom padding for the angled cut */
+    }
+}
+/* Container styling */
+.container-2 {
+  background-color: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 20px;
+}
+
+/* Flexbox for the content alignment */
+.content-wrapper {
+  display: flex;
+  align-items: center; /* Vertically aligns items in the center */
+}
+
+/* Left section with title and button */
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Space between title and dropdown button */
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* Dropdown styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background-color: #0064A7;
+  color: white;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 4px;
+  left: 0; /* Align dropdown content to the left */
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+  .content-wrapper {
+    flex-direction: column; /* Stacks items vertically */
+    align-items: flex-start; /* Aligns items to the left */
+  }
+
+  .left-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .dropbtn {
+    width: 100%; /* Full width button */
+    text-align: left;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-content {
+    min-width: 100%;
+  }
+}
+/* General container for the layout */
+.container-3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    min-height: 200px;
+    background-color: white;
+    
+}
+
+/* Styling for the card */
+.card-item {
+    display: flex;
+    flex-direction: row; /* Default layout is side-by-side */
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 2px solid black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Left content area */
+.card-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.info-block {
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin: 8px 0;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.star-rating {
+    color: #ffc107;
+}
+
+.star-rating .fas {
+    font-size: 16px;
+}
+
+.review-count {
+    margin-left: 10px;
+    font-size: 14px;
+    color: #888;
+}
+
+.details {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #888;
+}
+
+.difficulty, .duration {
+    padding: 4px 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+.enroll-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.enroll-button:hover {
+    background-color: #0056b3;
+}
+
+/* Right image gallery area */
+.card-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 0 12px 12px 0;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 10px;
+    transition: background 0.3s ease;
+}
+
+.gallery-item:hover .image-text {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.image-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.image-subtitle {
+    font-size: 12px;
+    margin: 2px 0 0;
+}
+
+/* Responsive design adjustments */
+@media (max-width: 768px) {
+    .card-item {
+        flex-direction: column; /* Stack columns vertically on smaller screens */
+    }
+
+    .card-right {
+        border-radius: 0 0 12px 12px; /* Adjust border radius for stacked layout */
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr; /* Display images in a single column on small screens */
+    }
+}
+.container-5 {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #2ECC71;
+  display: flex; /* Establishes a flex container */
+  flex-direction: column; /* Stacks children vertically */
+}
+
+/* Styles for the header with the "Show more" button and title */
+.header {
+  display: flex; /* Horizontal alignment for header items */
+  align-items: center;
+  justify-content: space-between; /* Pushes button and title to opposite ends */
+  margin-bottom: 20px;
+}
+
+/* Pushes the title to the center of the available space */
+.header h1 {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0 auto;
+  padding:20px;
+  font-size: 1.5rem;
+  color:black;
+}
+
+/* Styles for the row of career buttons */
+.button-group {
+  display: flex;
+  flex-wrap: wrap; /* Allows buttons to wrap to a new line on smaller screens */
+  gap: 10px; /* Adds space between buttons */
+  justify-content: center; /* Centers the button group when there is extra space */
+}
+
+/* Base styles for all buttons */
+.container-5 button {
+  padding: 10px 15px;
+  border: 1px solid black;
+  border-radius: 5px;
+  background-color: white;
+  color:black;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+/* Specific button styles */
+.show-more {
+  background-color: #167C41;
+  border: none;
+  font-size: 0.9em;
+  color: white;
+}
+
+.button-group button:hover {
+  background-color: #e0e0e0;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column; /* Stack header items vertically */
+    text-align: center;
+  }
+  .header .show-more {
+    align-self: flex-end; /* Keeps the "Show more" button to the far right */
+    order: -1; /* Puts the button at the top on small screens */
+    margin-bottom: 10px;
+  }
+}
+.container-4 {
+    display: flex;
+    align-items: center; /* Vertically centers the button and content */
+    gap: 20px; /* Adds space between the button and content */
+    padding: 20px;
+    border-radius: 20px;
+    margin:0 auto;
+    background-color: #fff;
+}
+
+.left-button {
+    flex-shrink: 0; /* Prevents the button from shrinking on smaller screens */
+    padding: 10px 20px;
+    font-size: 22px;
+    margin-left:100px;
+    cursor: pointer;
+    background-color: #167C41;
+    color: white;
+    border: none;
+    border-radius: 20px;
+
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column; /* Stacks the button and content vertically */
+        align-items: flex-start; /* Aligns items to the left when stacked */
+    }
+
+    .left-button {
+        width: 100%; /* Makes the button full-width on small screens */
+        margin-bottom: 10px; /* Adds some space below the button */
+    }
+}
+/* Footer Styling */
+footer {
+    background-color: #167C41 ;
+    color: #ecf0f1;
+    padding: 3rem 1rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap to the next line on smaller screens */
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto; /* Center the footer content */
+}
+
+.footer-column {
+    flex: 1; /* Distributes available space equally among columns */
+    padding: 1rem;
+    min-width: 200px; /* Prevents columns from getting too narrow */
+    margin: 1rem 0; /* Adds some vertical space between columns on small screens */
+}
+
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding:20px;
+    color: white; /* Adds a highlight color for the headings */
+}
+
+.footer-column ul {
+    list-style: none;
+     text-align: left;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+     text-align: left;
+
+}
+
+.footer-column ul li a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1.4;
+    text-align: center;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #3498db;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #34495e;
+    margin-top: 2rem;
+}
+.subjects-column ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        padding: 0 1.5rem;
+    }
+    
+    .footer-column {
+        border-bottom: 1px solid #34495e; /* Separates columns visually */
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-column:last-of-type {
+        border-bottom: none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-center" id="nav-links">
+            <ul>
+                <li><a href="index">Home</a></li>
+                <li class="has-mega-menu">
+                    <a href="explore.html">Courses <i class="fas fa-caret-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <!-- 5 Rows of list items -->
+                            <div class="mega-row">
+                                <h3>Explore Roles</h3>
+                                <ul>
+                                    <li><a href="#">Data Analyst</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                    <li><a href="#">Cyber Security Analyst</a></li>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Business Intelligence Analyst</a></li>
+                                    <li><a href="#">Digital MArketing Specialist</a></li>
+                                    <li><a href="#">UI/UX Designer</a></li>
+                                    <li><a href="#">Machine Learning Engineer</a></li>
+                                    <li><a href="#">Social Media Specialist</a></li>
+                                    <li><a href="#">Computer Support Specialist</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Categories</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Life Sciences</a></li>
+                                    <li><a href="#">Physical Science and</a></li>
+                                    <li><a href="#">Engineering</a></li>
+                                    <li><a href="#">Personal Development</a></li>
+                                    <li><a href="#">Social Sciencies</a></li>
+                                    <li><a href="#">Languages Learning </a></li>
+                                    <li><a href="#">Arts And Humanities</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Earn a professional certificate</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+
+                                    <h3>In-Demand careers</h3>
+                                <ul>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Full Stack Web Developer</a></li>
+                                    <li><a href="#">Cloud Engineer</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                     <li><a href="#">Game Developer</a></li>
+                                    <li><a href="#">See all career Accelerators</a></li>
+                                </ul>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Trending Skills</h3>
+                                <ul>
+                                    <li><a href="#">Python</a></li>
+                                    <li><a href="#">Artificial Intelligence</a></li>
+                                    <li><a href="#">Excel</a></li>
+                                    <li><a href="#">Machine Learning</a></li>
+                                    <li><a href="#">SQL</a></li>
+                                    <li><a href="#">Project Management</a></li>
+                                    <li><a href="#">Power BI</a></li>
+                                    <li><a href="#">Marketing</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Subjects</h3>
+                                <ul>
+                                    <li><a href="#">Cloud Computing</a></li>
+                                    <li><a href="#">Code Foundations</a></li>
+                                    <li><a href="#">cybersecurity</a></li>
+                                    <li><a href="#">Data Visualization</a></li>
+                                    <li><a href="#">Developer Tools</a></li>
+                                    <li><a href="#">DevOps</a></li>
+                                    <li><a href="#">Game Development</a></li>
+                                    <li><a href="#">Math</a></li>
+                                    <li><a href="#">Mobile development</a></li>
+                                    <li><a href="#">Web design</a></li>
+                                    <li><a href="#">web development</a></li>
+                                    
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="live.html">Live Learning</a></li>
+                <li><a href="plan.html">Plans & Pricing</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-right">
+             <a href="login.html"> <button class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button></a>  
+           <a href="sign.html"> <button class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button></a>
+        </div>
+
+        <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+    <div class="container-1">
+        <div class="content-ribbon">
+            <div class="ribbon-text">
+                <h2>Data Analyst</h2>
+                <p>If you like analyzing data to find insights, creating reports and visualizations and working with spreadsheets and databases this role is for you. A data Analyst collects, cleans, and interprets data to provide actionable insights. They use tools like Excel, SQL, and Tableau to analyze trends and help businesses make data-driven decision.
+                    Skills you'll need: Data Analysis, SQL, Python Programming, Data Visualization, Microsoft Excel,Statistics, Data Quality, Data Management.
+                </p>
+            </div>
+        </div>
+        <div class="image-box">
+            <img src="images/da1.png" alt="Placeholder image">
+        </div>
+    </div>
+    <hr>
+    <div class="container-2">
+  <div class="content-wrapper">
+    <div class="left-section">
+      <h2 class="title">Recommented Credentials</h2>
+      <div class="dropdown">
+        <br>
+        <button class="dropbtn">Beginner ▼</button>
+        <div class="dropdown-content">
+          <a href="#">Beginner</a>
+          <a href="#">Intermediate</a>
+          <a href="#">Advanced</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <div class="container-3">
+        <div class="card-item">
+            <div class="card-left">
+                <div class="logo">
+                    <img src="images/da2.png" alt="Logo">
+                </div>
+                <div class="info-block">
+                    <h2 class="title">IBM data analyst Professional Certificate</h2>
+                    <p class="subtitle">Slills you will gain: SQL, python programming, Data Visualization, Data Analysis</p>
+                    <div class="rating">
+                        <span class="star-rating">
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star-half-alt filled"></i>
+                        </span>
+                        <span class="review-count">4.7 (23,206 reviews)</span>
+                    </div>
+                    <div class="details">
+                        <span class="difficulty">Beginner</span>
+                        <span class="duration">. 4 months</span>
+                    </div>
+                </div>
+              <a href="enroll.html"><button class="enroll-button">Enroll Now</button></a> 
+            </div>
+
+            <div class="card-right">
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="images/da5.png" alt="Gallery Image 1">
+                        <div class="image-text">
+                            <p class="image-title">Introduction to Data Analytics</p>
+                            <p class="image-subtitle">Course 1 of 11</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d2.png" alt="Gallery Image 2">
+                        <div class="image-text">
+                            <p class="image-title">Excel basics for Data Analysis</p>
+                            <p class="image-subtitle">Course 2 of 11</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d3.png" alt="Gallery Image 3">
+                        <div class="image-text">
+                            <p class="image-title">Data Visualization and Dashboards with Excel and Cognos</p>
+                            <p class="image-subtitle">Course 3 of 11</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d4.jpg" alt="Gallery Image 4">
+                        <div class="image-text">
+                            <p class="image-title">Python for Data Science, AI & Development</p>
+                            <p class="image-subtitle">Course 4 of 11</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <br>
+
+    <div class="container-3">
+        <div class="card-item">
+            <div class="card-left">
+                <div class="logo">
+                    <img src="images/da3.png" alt="Logo">
+                </div>
+                <div class="info-block">
+                    <h2 class="title">Meta data analyst Professional Certificate</h2>
+                    <p class="subtitle">Slills you will gain: SQL, python programming,Pandas, Data Analysis</p>
+                    <div class="rating">
+                        <span class="star-rating">
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star filled"></i>
+                            <i class="fas fa-star-half-alt filled"></i>
+                        </span>
+                        <span class="review-count">4.7 (23,206 reviews)</span>
+                    </div>
+                    <div class="details">
+                        <span class="difficulty">Beginner</span>
+                        <span class="duration">. 5 months</span>
+                    </div>
+                </div>
+                <button class="enroll-button">Enroll Now</button>
+            </div>
+
+            <div class="card-right">
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="images/da5.png" alt="Gallery Image 1">
+                        <div class="image-text">
+                            <p class="image-title">Introduction to Data Analytics</p>
+                            <p class="image-subtitle">Course 1 of 4</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d2.png" alt="Gallery Image 2">
+                        <div class="image-text">
+                            <p class="image-title">Data Analysis with Spreadsheets and SQL</p>
+                            <p class="image-subtitle">Course 2 of 4</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d3.png" alt="Gallery Image 3">
+                        <div class="image-text">
+                            <p class="image-title">Python Data Analytics</p>
+                            <p class="image-subtitle">Course 3 of 4</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/d4.jpg" alt="Gallery Image 4">
+                        <div class="image-text">
+                            <p class="image-title">Statistics Foundations</p>
+                            <p class="image-subtitle">Course 4 of 4</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <div class="container-4">
+        <button class="left-button">Show 5 More</button>
+    </div>
+<br>
+<div class="container-5">
+   <h1 style="text-align:center;">What brings you to webwave today?</h1>
+    <br>
+   <div class="button-group">
+    <button>Start my career</button>
+    <button>Change my career</button>
+    <button>Grow in my current role</button>
+    <button>Explore topics outside of work</button>
+  </div>
+</div>
+<br>
+ <footer>
+        <div class="footer-container">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: In-Demand Careers -->
+            <div class="footer-column">
+                <h4>In-Demand Careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Subjects -->
+            <div class="footer-column subjects-column">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud Computing</a></li>
+                    <li><a href="#">Code Foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data Visualization </a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Machine learning</a></li>
+                    <li><a href="#">Math </a></li>
+                    <li><a href="#">Mobile development</a></li>
+                    <li><a href="#">Web design</a></li>
+                    <li><a href="#">Web development</a></li>
+        
+                </ul>
+            </div>
+
+            <!-- Column 4: Discover Webwave -->
+            <div class="footer-column">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Legal & Accessibility -->
+            <div class="footer-column">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement </a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById("navbar-links");
+            links.classList.toggle("active");
+        }
+    </script>
+
+
+    <script src="js/script.js"></script>
+    
+
+    </body>
+    </html>

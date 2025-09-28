@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+     <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{
+    font-family: 'Montserrat';
+ }   
+        /* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border: 2px solid black;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Left, Center, and Right sections */
+.navbar-left,
+.navbar-center,
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-center {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Logo */
+.logo img {
+    height: 100px;
+    width:100px;
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+    margin-left: 2rem;
+}
+
+.search-container input {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    padding-right: 2.5rem;
+    width: 250px;
+    transition: width 0.3s ease;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    pointer-events: none;
+}
+
+/* Main navigation links */
+.navbar-center ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-center ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-center ul li a:hover {
+    color: #007bff;
+}
+
+/* Mega Menu */
+.has-mega-menu {
+    position: relative;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 850px;
+    height:800px;
+    top: 100%;
+    margin:0 auto;
+    background-color: #fff;
+    border-top: 2px solid #007bff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.has-mega-menu:hover .mega-menu {
+    display: block;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+}
+
+.mega-row h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: black;
+}
+
+.mega-row ul {
+    list-style: none;
+    display: block;
+    gap: 0;
+}
+
+.mega-row ul li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: black;
+    font-size: 1rem;
+    font-weight: 100;
+}
+
+.mega-row ul li a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* Right-side buttons */
+.navbar-right .login-btn,
+.navbar-right .signup-btn {
+    padding: 0.7rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar-right .login-btn {
+    background-color: #167C41;
+    color: white;
+    margin-right: 0.5rem;
+}
+
+.navbar-right .login-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .signup-btn {
+     background-color: #167C41;
+    color: #fff;
+}
+
+.navbar-right .signup-btn:hover {
+    background-color: #167C41;
+}
+
+.navbar-right .fas {
+    margin-right: 0.5rem;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .navbar-center ul {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar-left .search-container {
+        display: none; /* Hide search bar on smaller screens */
+    }
+
+    .navbar-center {
+        display: none; /* Hide main menu by default */
+        width: 100%;
+        order: 1; /* Pushes it below the logo and buttons */
+    }
+
+    .navbar-center.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+
+    .navbar-center ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: left;
+    }
+
+    .navbar-center ul li {
+        width: 100%;
+    }
+
+    .navbar-right {
+        display: none; /* Hide buttons on mobile menu by default */
+    }
+
+    .navbar-right.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+        order: 2;
+    }
+
+    .navbar-right .login-btn,
+    .navbar-right .signup-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .has-mega-menu:hover .mega-menu,
+    .mega-menu {
+        position: static; /* Prevents overflow */
+        width: 100%;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .mega-menu-content {
+        grid-template-columns: 1fr; /* Stack menu items vertically */
+    }
+}
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+}
+
+/* --- Header and Text Alignment --- */
+.text-content {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.text-content h1 {
+    font-size: 2.5em;
+    margin: 0 0 10px;
+}
+
+.text-content p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: black;
+}
+
+/* --- Filter Section Layout --- */
+.filter-section {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    align-items: center;
+    gap: 15px; /* Spacing between the dropdown, separator, and button group */
+}
+
+/* Separator styling */
+.separator {
+    color: black;
+    font-size: 3em;
+    font-weight: 300;
+}
+
+/* --- Dropdown Menu --- */
+.level-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-button {
+    background-color: rgb(21, 120, 243);
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 20px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    z-index: 1;
+    border-radius: 20px;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f4f4f4;
+}
+
+/* Show dropdown content on hover */
+.level-dropdown-container:hover .dropdown-content {
+    display: block;
+}
+
+/* --- Buttons --- */
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+    gap: 10px;
+}
+
+.filter-button {
+    background-color: #007bff; /* Blue background */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.filter-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* --- Responsive Design (Media Queries) --- */
+@media (max-width: 768px) {
+    .filter-section {
+        flex-direction: column; /* Stack items vertically on smaller screens */
+        align-items: flex-start;
+    }
+
+    .button-group {
+        flex-direction: column; /* Stack buttons vertically */
+        width: 100%;
+        gap: 5px;
+    }
+
+    .filter-button {
+        width: 100%;
+    }
+
+    .separator {
+        display: none; /* Hide separator on mobile view */
+    }
+}
+/* Flexbox container for the cards */
+.card-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap to the next line on smaller screens */
+    gap: 20px; /* Space between the cards */
+    justify-content: center;
+    width:1400px;
+    margin:0 auto;
+}
+
+/* Styling for each individual card */
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 2px solid black;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2); /* Blue shadow effect */
+    overflow: hidden; /* Ensures the image doesn't overflow rounded corners */
+    width: 400px; /* Fixed width for larger screens */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect for cards */
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image inside the card */
+.card img {
+    width: 100%;
+    height: 300px; /* Fixed height for consistent image size */
+    object-fit: cover; /* Ensures images fill their container without distortion */
+}
+
+/* Content area inside the card */
+.card-content {
+    padding: 20px;
+}
+
+/* Blue text color for specific elements */
+.blue-text {
+    color: black;
+}
+
+/* Styling for headings */
+.title {
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.subtitle {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+.subtitle1, .subtitle2, .subtitle3 {
+    margin: 5px 0;
+    font-size: 1em;
+    color: #007bff;
+
+}
+
+/* Responsive design for smaller screens */
+@media screen and (max-width: 768px) {
+    .card {
+        width: 100%; /* Full width on smaller screens, causing cards to stack */
+    }
+}
+.container-1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #2ECC71;
+  display: flex; /* Establishes a flex container */
+  flex-direction: column; /* Stacks children vertically */
+}
+
+/* Styles for the header with the "Show more" button and title */
+.header {
+  display: flex; /* Horizontal alignment for header items */
+  align-items: center;
+  justify-content: space-between; /* Pushes button and title to opposite ends */
+  margin-bottom: 20px;
+}
+
+/* Pushes the title to the center of the available space */
+.header h1 {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0 auto;
+  padding:20px;
+  font-size: 1.5rem;
+  color:black;
+}
+
+/* Styles for the row of career buttons */
+.button-group {
+  display: flex;
+  flex-wrap: wrap; /* Allows buttons to wrap to a new line on smaller screens */
+  gap: 10px; /* Adds space between buttons */
+  justify-content: center; /* Centers the button group when there is extra space */
+}
+
+/* Base styles for all buttons */
+.container-1 button {
+  padding: 10px 15px;
+  border: 1px solid black;
+  border-radius: 5px;
+  background-color: white;
+  color:black;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+/* Specific button styles */
+.show-more {
+  background-color: #167C41;
+  border: none;
+  font-size: 0.9em;
+  color: white;
+}
+
+.button-group button:hover {
+  background-color: #e0e0e0;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column; /* Stack header items vertically */
+    text-align: center;
+  }
+  .header .show-more {
+    align-self: flex-end; /* Keeps the "Show more" button to the far right */
+    order: -1; /* Puts the button at the top on small screens */
+    margin-bottom: 10px;
+  }
+}
+.container {
+    display: flex;
+    align-items: center; /* Vertically centers the button and content */
+    gap: 20px; /* Adds space between the button and content */
+    padding: 20px;
+    border-radius: 20px;
+    margin:0 auto;
+    background-color: #fff;
+}
+
+.left-button {
+    flex-shrink: 0; /* Prevents the button from shrinking on smaller screens */
+    padding: 10px 20px;
+    font-size: 22px;
+    margin-left:100px;
+    cursor: pointer;
+    background-color: #167C41;
+    color: white;
+    border: none;
+    border-radius: 20px;
+
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column; /* Stacks the button and content vertically */
+        align-items: flex-start; /* Aligns items to the left when stacked */
+    }
+
+    .left-button {
+        width: 100%; /* Makes the button full-width on small screens */
+        margin-bottom: 10px; /* Adds some space below the button */
+    }
+}
+.container-2-left {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 1200px;
+    height: 550px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: black;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+   
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.skills-btn {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+.white-btn {
+    background-color: #fff;
+    color: black;
+    border-color: black;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card1 {
+    flex: 1 1 250px; /* Allows cards to grow, shrink, and have a base width of 250px */
+    background-color: #167C41;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Add a subtle lift effect on hover */
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.card-paragraph {
+    font-size: 16px;
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-grid {
+        flex-direction: column;
+    }
+}
+/* Footer Styling */
+footer {
+    background-color: #167C41 ;
+    color: #ecf0f1;
+    padding: 3rem 1rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap to the next line on smaller screens */
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto; /* Center the footer content */
+}
+
+.footer-column {
+    flex: 1; /* Distributes available space equally among columns */
+    padding: 1rem;
+    min-width: 200px; /* Prevents columns from getting too narrow */
+    margin: 1rem 0; /* Adds some vertical space between columns on small screens */
+}
+
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding:20px;
+    color: white; /* Adds a highlight color for the headings */
+}
+
+.footer-column ul {
+    list-style: none;
+     text-align: left;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.5rem;
+     text-align: left;
+
+}
+
+.footer-column ul li a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1.4;
+    text-align: center;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #3498db;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #34495e;
+    margin-top: 2rem;
+}
+.subjects-column ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        padding: 0 1.5rem;
+    }
+    
+    .footer-column {
+        border-bottom: 1px solid #34495e; /* Separates columns visually */
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-column:last-of-type {
+        border-bottom: none;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </a>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-center" id="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="has-mega-menu">
+                    <a href="explore.html">Courses <i class="fas fa-caret-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <!-- 5 Rows of list items -->
+                            <div class="mega-row">
+                                <h3>Explore Roles</h3>
+                                <ul>
+                                    <li><a href="#">Data Analyst</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                    <li><a href="#">Cyber Security Analyst</a></li>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Business Intelligence Analyst</a></li>
+                                    <li><a href="#">Digital MArketing Specialist</a></li>
+                                    <li><a href="#">UI/UX Designer</a></li>
+                                    <li><a href="#">Machine Learning Engineer</a></li>
+                                    <li><a href="#">Social Media Specialist</a></li>
+                                    <li><a href="#">Computer Support Specialist</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Categories</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Life Sciences</a></li>
+                                    <li><a href="#">Physical Science and</a></li>
+                                    <li><a href="#">Engineering</a></li>
+                                    <li><a href="#">Personal Development</a></li>
+                                    <li><a href="#">Social Sciencies</a></li>
+                                    <li><a href="#">Languages Learning </a></li>
+                                    <li><a href="#">Arts And Humanities</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Earn a professional certificate</h3>
+                                <ul>
+                                    <li><a href="#">Business</a></li>
+                                    <li><a href="#">Computer Science</a></li>
+                                    <li><a href="#">Data Science</a></li>
+                                    <li><a href="#">Information Technology</a></li>
+
+                                    <h3>In-Demand careers</h3>
+                                <ul>
+                                    <li><a href="#">Data Scientist</a></li>
+                                    <li><a href="#">Full Stack Web Developer</a></li>
+                                    <li><a href="#">Cloud Engineer</a></li>
+                                    <li><a href="#">Project Manager</a></li>
+                                     <li><a href="#">Game Developer</a></li>
+                                    <li><a href="#">See all career Accelerators</a></li>
+                                </ul>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Explore Trending Skills</h3>
+                                <ul>
+                                    <li><a href="#">Python</a></li>
+                                    <li><a href="#">Artificial Intelligence</a></li>
+                                    <li><a href="#">Excel</a></li>
+                                    <li><a href="#">Machine Learning</a></li>
+                                    <li><a href="#">SQL</a></li>
+                                    <li><a href="#">Project Management</a></li>
+                                    <li><a href="#">Power BI</a></li>
+                                    <li><a href="#">Marketing</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-row">
+                                <h3>Subjects</h3>
+                                <ul>
+                                    <li><a href="#">Cloud Computing</a></li>
+                                    <li><a href="#">Code Foundations</a></li>
+                                    <li><a href="#">cybersecurity</a></li>
+                                    <li><a href="#">Data Visualization</a></li>
+                                    <li><a href="#">Developer Tools</a></li>
+                                    <li><a href="#">DevOps</a></li>
+                                    <li><a href="#">Game Development</a></li>
+                                    <li><a href="#">Math</a></li>
+                                    <li><a href="#">Mobile development</a></li>
+                                    <li><a href="#">Web design</a></li>
+                                    <li><a href="#">web development</a></li>
+                                    
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="live.html">Live Learning</a></li>
+                <li><a href="plan.html">Plans & Pricing</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-right">
+            <a href="login.html"> <button class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button></a>  
+           <a href="sign.html"> <button class="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button></a>
+        </div>
+
+        <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+
+      <div class="main-container">
+        <div class="header-section">
+            <div class="text-content">
+                <h1>Explore Roles</h1>
+                <p>
+                  Advance in your career with recognized credentials across levels. Choose from 60 roles.
+                </p>
+            </div>
+            
+            <div class="filter-section">
+                <div class="level-dropdown-container">
+                    <div class="level-dropdown">
+                        <button class="dropdown-button">Beginner > </button>
+                        <div class="dropdown-content">
+                            <a href="#">Beginner</a>
+                            <a href="#">Intermediate</a>
+                            <a href="#">Advanced</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="separator">|</div>
+
+                <div class="button-group">
+                    <button class="filter-button">All</button>
+                    <button class="filter-button">Business</button>
+                    <button class="filter-button">Sales & Marketing</button>
+                    <button class="filter-button">Data Analytics</button>
+                    <button class="filter-button">Data Science</button>
+                    <button class="filter-button">Health Care</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+      <div class="card-container">
+        <div class="card">
+           <a href="dataanalyst.html"><img src="images/e1.png" alt="Placeholder image for Card 1"></a>
+            <div class="card-content">
+                <h2 class="title blue-text">Data Analyst</h2>
+                <p>A Data Analyst collects , cleans, and interprets data to provide actionable insights. They use tools like Excel, SQL, and Tableau to analyze trends and help businesses make data-driven decisions.</p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Analyzing data to find insights,creating reports and visualizations, and working with spreadsheets and databases this role is for you.</p>
+                <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h3 class="blue-text">IBM data anlayst</h2>
+                <h3 class="blue-text">Meta data analyst</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/e2.png" alt="Placeholder image for Card 2">
+            <div class="card-content">
+                <h2 class="title blue-text">Project Manager</h2>
+                <p>A Project Manager plans, Coordinates, and delivers projects on time and within budget.they manage resources, risks and stakeholder communication to ensure successful project outcomes. </p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Planning and executing projects , managing resources and timelines, and communicating with stakeholders this role is for you.</p>
+                 <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h2 class="blue-text">Google project management</h2>
+                <h3 class="blue-text">Microsoft project management</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/e3.png" alt="Placeholder image for Card 3">
+            <div class="card-content">
+                <h2 class="title blue-text">Graphic desogner</h2>
+                <p>A Graphic Designer creates visual concepts to communicate ideas that inspire , inform, or captivate consumers. They use software like ADobe illustrator and Photoshop to design web graphics, advertisement.</p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Creating visually appealing designs,using advanced design software,and collaborating with other creatives this role is for you.</p>
+                <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h2 class="blue-text">Adope graphic designer</h2>
+                <h3 class="blue-text">Graphic design</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <br>
+      <div class="card-container">
+        <div class="card">
+            <img src="images/e4.png" alt="Placeholder image for Card 1">
+            <div class="card-content">
+                <h2 class="title blue-text">Data Scientist</h2>
+                <p>A Data Scientist analyzes large datasets to uncover insights and solve complex problems. they apply statistical methods, machine learning, and data visualization tools to inform business strategies and decisions.</p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Analyzing complex datasets developing machine learning models, and solving statistical problems this role is for you.</p>
+                <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h3 class="blue-text">IBM data Science</h2>
+                <h3 class="blue-text">Meta data Science</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/e5.png" alt="Placeholder image for Card 2">
+            <div class="card-content">
+                <h2 class="title blue-text">Digital MArketing Specialist</h2>
+                <p>A Digital Marketing Specialist creates and manages online campaigns to drive engagement and conversions. They optimize SEO, SEM,and social media startegies using analytics tools like google Analytics. </p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Creating online marketing campaigns, analyzing digital data, and driving customer engagement this role is for you.</p>
+                 <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h3 class="blue-text">Google digital marketing specialist</h2>
+                <h3 class="blue-text">IBM digital marketing and growth hacking</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/e6.png" alt="Placeholder image for Card 3">
+            <div class="card-content">
+                <h2 class="title blue-text">Machine Learning Engineer</h2>
+                <p>A Machine learning Engineer Builds and optimizes algorithms that enable computers to learn from data. They work with large datasets, develop models, and apply techniques.</p>
+                <h3 class="subtitle blue-text">If you like:</h3>
+                <p>Developing machine learning models, working with large datasets, and coding in python or this role is for you.</p>
+                <h4 class="subtitle1 blue-text">$301,502 Median salery</h4>
+                <h4 class="subtitle2 blue-text">23,576 jobs available</h4>
+                <h4 class="subtitle3 blue-text">Credentials</h4>
+                <h3 class="blue-text">Machine learning</h2>
+                <h3 class="blue-text">AI agent developer</h3>
+                <h3 class="blue-text">+ 5 more</h3>
+            </div>
+        </div>
+    </div>
+    <br>
+     <div class="container">
+        <button class="left-button">Show More</button>
+    </div>
+<br>
+<div class="container-1">
+   <h1 style="text-align:center;">What brings you to webwave today?</h1>
+    <br>
+   <div class="button-group">
+    <button>Start my career</button>
+    <button>Change my career</button>
+    <button>Grow in my current role</button>
+    <button>Explore topics outside of work</button>
+  </div>
+</div>
+
+ <div class="container-2-left">
+        <h2 class="section-title">Career Resources</h2>
+
+        <div class="button-group">
+            <button class="btn skills-btn">General</button>
+            <button class="btn white-btn">Skills</button>
+            <button class="btn white-btn">Career Advice</button>
+            <button class="btn white-btn">Career Path Planning</button>
+        </div>
+
+        <div class="card-grid">
+            <div class="card1">
+                <div class="card-content">
+                    <h3 class="card-title">What does a data analyst do?your 2025 career guide</h3>
+                    <p class="card-paragraph">
+                      A data analyst gethers, cleans, and studies data sets to help solve problems. Here's how you vcan start on a path to become one. Data analysts work in many industries, including business, finance, criminal justice, science, medicine, and government.
+                    </p>
+                    <p class="card-subtitle">May 31, 2025</p>
+                </div>
+            </div>
+            <div class="card1">
+                <div class="card-content">
+                    <h3 class="card-title">What Is a Project Manager? A Career Guide</h3>
+                    <p class="card-paragraph">
+                        Discover the key skills,salary expectations, qualification, and compelling reasons to pursue a dynamic and versatile career in project management.
+                    </p>
+                    <p class="card-subtitle">May 31, 2025</p>
+                </div>
+            </div>
+            <div class="card1">
+                <div class="card-content">
+                    <h3 class="card-title">What Does a Web Developer Do?</h3>
+                    <p class="card-paragraph">
+                       Learn more about web developers critical role in the tech industry and how you can get started creating layouts, understanding color theory, and using web design software.
+                    </p>
+                    <p class="card-subtitle">May 31, 2025</p>
+                </div>
+            </div>
+            <div class="card1">
+                <div class="card-content">
+                    <h3 class="card-title">What Does a UX designer Do?</h3>
+                    <p class="card-paragraph">
+                       Learn what user experience (UX) design entails, the essential skills needed, and the tasks of a UX designer. THis article provides a comprehensive guide to a career in UX designer, highlighting popular roles and offering steps to builds a strong foundation.
+                    </p>
+                    <p class="card-subtitle">May 31, 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <div class="container">
+        <button class="left-button">Show More</button>
+    </div>
+     <footer>
+        <div class="footer-container">
+            <!-- Column 1: About -->
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: In-Demand Careers -->
+            <div class="footer-column">
+                <h4>In-Demand Careers</h4>
+                <ul>
+                    <li><a href="#">Data Scientist</a></li>
+                    <li><a href="#">Full Stack Web Developer</a></li>
+                    <li><a href="#">Cloud Engineer</a></li>
+                    <li><a href="#">Project Manager</a></li>
+                    <li><a href="#">Game Developer</a></li>
+                    <li><a href="#">See all Career Accelerators</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Subjects -->
+            <div class="footer-column subjects-column">
+                <h4>Subjects</h4>
+                <ul>
+                    <li><a href="#">AI</a></li>
+                    <li><a href="#">Cloud Computing</a></li>
+                    <li><a href="#">Code Foundations</a></li>
+                    <li><a href="#">Computer science</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                    <li><a href="#">Data science</a></li>
+                    <li><a href="#">Data Visualization </a></li>
+                    <li><a href="#">Developer tools</a></li>
+                    <li><a href="#">DevOps</a></li>
+                    <li><a href="#">Game development</a></li>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Machine learning</a></li>
+                    <li><a href="#">Math </a></li>
+                    <li><a href="#">Mobile development</a></li>
+                    <li><a href="#">Web design</a></li>
+                    <li><a href="#">Web development</a></li>
+        
+                </ul>
+            </div>
+
+            <!-- Column 4: Discover Webwave -->
+            <div class="footer-column">
+                <h4>Discover Webwave</h4>
+                <ul>
+                    <li><a href="#">Get the app</a></li>
+                    <li><a href="#">Teach on webwave</a></li>
+                    <li><a href="#">Plans and Pricing</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Help and Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Legal & Accessibility -->
+            <div class="footer-column">
+                <h4>Legal & Accessibility</h4>
+                <ul>
+                    <li><a href="#">Accessibility statement </a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById("navbar-links");
+            links.classList.toggle("active");
+        }
+    </script>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
